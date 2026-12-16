@@ -26,7 +26,7 @@ const contact = {
   email: "bouamlatm642@gmail.com",
   phone: "+212 7 63 80 46 74",
   phoneHref: "tel:+212763804674",
-  linkedin: "https://www.linkedin.com/in/mohamed-bouamlat-1a8699248",
+  linkedin: "https://www.linkedin.com/in/mohamed-bouamlat",
   github: "https://github.com/midobatlmios",
   whatsapp: "212763804674", // wa.me number: country code, no + or spaces
 }

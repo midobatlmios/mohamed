@@ -65,7 +65,7 @@ export const en: Dict = {
     title: "Experience",
     freelance: {
       company: "Freelance",
-      dates: "Nov 2026 – present",
+      dates: "Nov – Dec 2026",
       role: "Freelance Web Developer",
       lead: "Websites for businesses in Morocco, from first call to launch. First client: Technique Résistances Maroc, an industrial site with an online product configurator.",
       seeCase: "See the case study",

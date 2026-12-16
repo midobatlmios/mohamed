@@ -77,7 +77,7 @@ export const fr: Dict = typeset<Dict>({
     title: "Expérience",
     freelance: {
       company: "Freelance",
-      dates: "nov. 2026 – aujourd’hui",
+      dates: "nov. – déc. 2026",
       role: "Développeur web freelance",
       lead: "Sites web pour les entreprises au Maroc, du premier appel à la mise en ligne. Premier client : Technique Résistances Maroc, un site industriel avec un configurateur de produits en ligne.",
       seeCase: "Voir l’étude de cas",
