@@ -249,6 +249,7 @@ a { text-underline-offset: .2em; text-decoration-thickness: 1px; }
 .cv-body .cv-company h3 { margin: 0; font-family: var(--font-display); font-size: var(--text-3xl); font-weight: var(--display-weight); letter-spacing: var(--tracking-display); }
 .cv-company-place { margin: var(--space-2xs) 0 0; color: var(--cv-muted); font-size: var(--text-sm); }
 .cv-role-block { padding-top: var(--space-xl); }
+.cv-role-block + .cv-company { margin-top: var(--space-3xl); padding-top: var(--space-2xl); border-top: var(--rule-hair) solid var(--cv-line-strong); }
 .cv-role-block + .cv-role-block { margin-top: var(--space-xl); border-top: var(--rule-hair) solid var(--cv-line); }
 .cv-role-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2xs) var(--space-md); }
 .cv-body .cv-lead { margin-top: var(--space-xs); color: var(--cv-muted); font-size: var(--text-md); }
@@ -433,20 +434,6 @@ a.sx-row .sx-name { color: var(--cv-ink); }
 .cv-shelf-photos img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
 @media (max-width: 640px) { .cv-shelf-photos { grid-template-columns: minmax(0, 1fr); } .cv-shelf-photos figure:nth-child(2) { margin-top: 0; } }
 
-/* Film: the four favourites as a numbered typographic list, each row out to Letterboxd */
-.cv-films { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); margin-top: var(--space-2xl); padding-top: var(--space-xl); border-top: var(--rule-hair) solid var(--cv-line); }
-.cv-film-list { margin: 0; padding: 0; list-style: none; counter-reset: film; border-top: var(--rule-hair) solid var(--cv-line-strong); }
-.cv-film-list a { display: grid; grid-template-columns: 3ch minmax(0, 1fr) auto; align-items: baseline; gap: var(--space-xs) var(--space-md); padding: var(--space-sm) 0; border-bottom: var(--rule-hair) solid var(--cv-line); color: var(--cv-ink); text-decoration: none; }
-.cv-film-list a::before { counter-increment: film; content: counter(film, decimal-leading-zero); font-size: var(--text-sm); font-variant-numeric: tabular-nums; color: var(--cv-muted); }
-.cv-film-title { min-width: 0; font-family: var(--font-display); font-size: clamp(30px, 3.8vw, 48px); font-weight: var(--display-weight); line-height: 1.1; letter-spacing: var(--tracking-display); overflow-wrap: break-word; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 2px; text-underline-offset: .14em; transition: text-decoration-color .2s var(--ease-out); }
-.cv-film-list a:hover .cv-film-title { text-decoration-color: var(--color-accent); }
-.cv-film-meta { font-size: var(--text-sm); color: var(--cv-muted); text-align: right; }
-.cv-films-profile { justify-self: start; }
-@media (max-width: 640px) {
-  .cv-film-list a { grid-template-columns: 3ch minmax(0, 1fr); }
-  .cv-film-meta { grid-column: 2; text-align: left; }
-}
-
 /* Photography: the page's one ink band. The section re-points the tokens so every child follows */
 .cv-photos {
   --cv-bg: var(--color-band);
@@ -532,6 +519,24 @@ a.sx-row .sx-name { color: var(--cv-ink); }
 }
 @media (prefers-reduced-motion: reduce) { .ph-dialog[open] { animation: none; } }
 
+/* Services: freelance offers as ruled rows (name + price | what it is, what's included), then three steps */
+.cv-body .cv-svc-intro { max-width: 62ch; font-size: var(--text-lead); color: var(--cv-text); }
+.cv-svc-list { margin: var(--space-2xl) 0 0; padding: 0; list-style: none; border-top: var(--rule-hair) solid var(--cv-line-strong); }
+.cv-svc { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--space-sm) var(--space-xl); padding: var(--space-xl) 0; border-bottom: var(--rule-hair) solid var(--cv-line); }
+.cv-body .cv-svc-name { margin: 0; font-family: var(--font-display); font-size: var(--text-3xl); font-weight: var(--display-weight); letter-spacing: var(--tracking-display); line-height: 1.05; }
+.cv-body .cv-svc-price { margin-top: var(--space-xs); color: var(--cv-ink); font-size: var(--text-md); font-weight: 500; }
+.cv-svc-body > p { font-size: var(--text-md); line-height: 1.6; }
+.cv-svc-body ul { display: grid; gap: var(--space-2xs); margin: var(--space-md) 0 var(--space-sm); padding: 0; list-style: none; color: var(--cv-muted); font-size: var(--text-sm); }
+.cv-svc-body ul li { display: flex; gap: var(--space-xs); }
+.cv-svc-body ul li::before { content: ""; flex: none; width: 6px; height: 6px; margin-top: .6em; background: var(--cv-line-strong); transform: rotate(45deg); }
+.cv-body .cv-svc-list + .cv-sub { margin-top: var(--space-3xl); }
+.cv-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xl); margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.cv-steps li { counter-increment: step; }
+.cv-steps li::before { content: "0" counter(step); display: block; margin-bottom: var(--space-xs); color: var(--cv-muted); font-size: var(--text-sm); }
+.cv-body .cv-steps h4 { margin-bottom: var(--space-xs); }
+.cv-body .cv-steps p { color: var(--cv-muted); font-size: var(--text-md); line-height: 1.6; }
+.cv-body .cv-svc-note { margin-top: var(--space-md); color: var(--cv-muted); font-size: var(--text-sm); }
+
 /* Responsive */
 @media (max-width: 900px) {
   .cv-section { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); padding: var(--space-2xl) 0; }
@@ -545,10 +550,12 @@ a.sx-row .sx-name { color: var(--cv-ink); }
   .cv-skill { grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); }
   .cv-body .cv-skill h4 { margin: 0; }
   .cv-contact { padding: var(--space-xl) var(--space-lg); }
+  .cv-svc, .cv-steps { grid-template-columns: minmax(0, 1fr); }
   .cv-footer { flex-direction: column; gap: var(--space-2xs); }
 }
 /* Nav links step aside as the header narrows, so links and the language switch never overflow */
 @media (max-width: 690px) { .cv-mark span { display: none; } }
+@media (max-width: 960px) { .cv-nav .cv-nav-services { display: none; } }
 @media (max-width: 800px) { .cv-nav a:nth-child(3) { display: none; } }
 @media (max-width: 460px) { .cv-nav a:nth-child(2) { display: none; } }
 @media (max-width: 359px) { .cv-nav .cv-nav-photos { display: none; } }

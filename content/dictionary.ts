@@ -11,7 +11,7 @@ export type Dict = {
   meta: { title: string; description: string; ogDescription: string; ogLocale: string }
   skip: string
   backToTop: string
-  nav: { label: string; work: string; experience: string; projects: string; photography: string; contact: string }
+  nav: { label: string; work: string; experience: string; projects: string; photography: string; services: string; contact: string }
   /** The link to the other language, written in that language */
   switchTo: { short: string; label: string }
   location: string
@@ -32,10 +32,12 @@ export type Dict = {
     label: string
     /** {name} */ alt: string
     /** {name} */ altInner: string
-    items: Record<"gigalab" | "afg", { kind: string; text: string; facts: { value: string; label: string }[] }>
+    items: Record<"trm" | "gigalab" | "afg", { kind: string; text: string; facts: { value: string; label: string }[] }>
   }
   experience: {
     title: string
+    /** Freelance work, shown above Xerus Group */
+    freelance: { company: string; dates: string; role: string; lead: string; seeCase: string }
     companyDates: string
     role: string; roleDates: string; lead: string; seeWork: string
     /** English-only translation of the French quote; null hides it */
@@ -67,9 +69,6 @@ export type Dict = {
   interests: {
     title: string; kickboxing: string; reading: string; film: string; photography: string
     shelfTitle: string; shelfText: string; shelf1Alt: string; shelf2Alt: string
-    filmsTitle: string; filmsText: string; filmsProfile: string
-    /** Titles as released in the reader's language */
-    films: { nostalgia: string; apocalypse: string; theEnd: string; distant: string }
   }
   photography: {
     title: string
@@ -79,6 +78,20 @@ export type Dict = {
     scroll: string; view: string; viewer: string; close: string; prev: string; next: string
     /** Used when a photo file name gives no description */
     fallbackAlt: string
+  }
+  /** Freelance offer for businesses; prices are set in components/portfolio.tsx */
+  services: {
+    title: string; intro: string
+    /** {price} */ from: string
+    /** {price} */ fromMonthly: string
+    includesLabel: string
+    ask: string
+    /** Pre-filled WhatsApp message; {offer} */ whatsappMessage: string
+    /** Pre-filled WhatsApp message for the main button */ whatsappGeneral: string
+    items: Record<"showcase" | "store" | "care", { name: string; text: string; includes: string[] }>
+    stepsTitle: string
+    steps: { title: string; text: string }[]
+    whatsapp: string; email: string; emailSubject: string; note: string
   }
   contact: { title: string; text: string }
 }

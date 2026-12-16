@@ -21,7 +21,7 @@ export const fr: Dict = typeset<Dict>({
   },
   skip: "Aller aux réalisations",
   backToTop: "Mohamed Bouamlat, retour en haut",
-  nav: { label: "Sections", work: "Réalisations", experience: "Expérience", projects: "Projets", photography: "Photos", contact: "Contact" },
+  nav: { label: "Sections", work: "Réalisations", experience: "Expérience", projects: "Projets", photography: "Photos", services: "Services", contact: "Contact" },
   switchTo: { short: "EN", label: "English version" },
   location: "Casablanca, Maroc",
   hero: {
@@ -56,6 +56,11 @@ export const fr: Dict = typeset<Dict>({
     alt: "Site de {name}",
     altInner: "{name}, page intérieure",
     items: {
+      trm: {
+        kind: "Freelance · site complet pour un fabricant industriel",
+        text: "Site complet pour Technique Résistances Maroc, fabricant casablancais de résistances chauffantes industrielles depuis 2006, conçu pour générer des demandes de devis. Les visiteurs configurent une résistance sur mesure en ligne, voient son plan technique coté se mettre à jour en direct, puis l’envoient en demande de devis par formulaire ou WhatsApp.",
+        facts: [{ value: "12", label: "gammes de produits, chacune avec sa page" }, { value: "3", label: "façons de demander un devis : formulaire, WhatsApp, téléphone" }],
+      },
       gigalab: {
         kind: "Refonte complète du site",
         text: "Refonte complète du site d’un fabricant de tests de diagnostic : deux langues (FR/EN), responsive sur trois formats d’écran.",
@@ -70,6 +75,13 @@ export const fr: Dict = typeset<Dict>({
   },
   experience: {
     title: "Expérience",
+    freelance: {
+      company: "Freelance",
+      dates: "nov. 2026 – aujourd’hui",
+      role: "Développeur web freelance",
+      lead: "Sites web pour les entreprises au Maroc, du premier appel à la mise en ligne. Premier client : Technique Résistances Maroc, un site industriel avec un configurateur de produits en ligne.",
+      seeCase: "Voir l’étude de cas",
+    },
     companyDates: "avr. 2025 – nov. 2026",
     role: "Développeur web",
     roleDates: "nov. 2025 – nov. 2026",
@@ -169,10 +181,6 @@ export const fr: Dict = typeset<Dict>({
     shelfText: "Romans, philosophie et essais en arabe, en français et en anglais : Camus, Maupassant, Balzac, Dostoïevski, Shakespeare, Naguib Mahfouz, Borges, Nietzsche, Amin Maalouf, Mohammed Abed al-Jabri, Abdelkrim Jouiti et bien d’autres.",
     shelf1Alt: "Étagère de classiques français et anglais : Camus, Maupassant, Balzac, Dostoïevski et Shakespeare",
     shelf2Alt: "Étagère de livres en arabe : Naguib Mahfouz, Abdelkrim Jouiti, Mohammed Abed al-Jabri, et des traductions de Nietzsche et de Borges",
-    filmsTitle: "Quatre films vers lesquels je reviens toujours",
-    filmsText: "Mes films préférés. Tout le reste de ce que je regarde est dans mon journal sur Letterboxd.",
-    filmsProfile: "Mon profil Letterboxd",
-    films: { nostalgia: "Nostalghia", apocalypse: "Apocalypse Now", theEnd: "The End", distant: "Uzak" },
   },
   photography: {
     title: "Photographie",
@@ -186,6 +194,43 @@ export const fr: Dict = typeset<Dict>({
     prev: "Photo précédente",
     next: "Photo suivante",
     fallbackAlt: "Photographie de Mohamed Bouamlat",
+  },
+  services: {
+    title: "Travaillons ensemble",
+    intro: "En parallèle de ma recherche de CDI, je crée des sites web pour les entreprises au Maroc : le même travail que j’ai livré chez Xerus Group, désormais directement avec vous. Un prix fixe, validé par écrit avant de commencer.",
+    from: "à partir de {price}",
+    fromMonthly: "à partir de {price} / mois",
+    includesLabel: "Inclus",
+    ask: "En parler sur WhatsApp",
+    whatsappMessage: "Bonjour Mohamed, j’ai vu votre site et je suis intéressé(e) par : {offer}.",
+    whatsappGeneral: "Bonjour Mohamed, j’ai vu votre site et j’aimerais parler d’un projet de site web.",
+    items: {
+      showcase: {
+        name: "Site vitrine",
+        text: "Pour les entreprises, cabinets et studios qui veulent une présence sérieuse en ligne et recevoir des demandes.",
+        includes: ["Jusqu’à 5 pages, en français et/ou en anglais", "Rapide sur mobile, optimisé pour Google", "Formulaire de contact et bouton WhatsApp", "Nom de domaine, hébergement et SSL configurés"],
+      },
+      store: {
+        name: "Boutique en ligne",
+        text: "Pour les marques prêtes à vendre en ligne, sur Shopify, pour que vous puissiez la gérer vous-même.",
+        includes: ["Thème conçu autour de votre marque", "Catalogue, paiement et livraison configurés", "Formation à la gestion des commandes et produits", "Un mois de support après le lancement"],
+      },
+      care: {
+        name: "Maintenance & mises à jour",
+        text: "Pour les sites déjà en ligne qui ont besoin de quelqu’un pour s’en occuper.",
+        includes: ["Mises à jour, sauvegardes et sécurité", "Domaine, DNS et SSL toujours actifs", "Petites modifications de contenu chaque mois", "Suivi de la vitesse et de la disponibilité"],
+      },
+    },
+    stepsTitle: "Comment ça marche",
+    steps: [
+      { title: "Appel", text: "Un appel gratuit de 20 minutes pour comprendre votre activité et ce que le site doit faire." },
+      { title: "Devis & maquette", text: "Un devis écrit à prix fixe, puis une maquette de la page d’accueil avant toute ligne de code." },
+      { title: "Mise en ligne", text: "Je développe, je teste et je mets le site en ligne, puis je vous montre comment le mettre à jour." },
+    ],
+    whatsapp: "M’écrire sur WhatsApp",
+    email: "M’envoyer votre projet",
+    emailSubject: "Projet de site web",
+    note: "Le prix final dépend du nombre de pages et de fonctionnalités. Réponse sous 24 heures.",
   },
   contact: {
     title: "Construisons quelque chose ensemble.",

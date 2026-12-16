@@ -9,7 +9,7 @@ export const en: Dict = {
   },
   skip: "Skip to work",
   backToTop: "Mohamed Bouamlat, back to top",
-  nav: { label: "Sections", work: "Work", experience: "Experience", projects: "Projects", photography: "Photography", contact: "Contact" },
+  nav: { label: "Sections", work: "Work", experience: "Experience", projects: "Projects", photography: "Photography", services: "Services", contact: "Contact" },
   switchTo: { short: "FR", label: "Version française" },
   location: "Casablanca, Morocco",
   hero: {
@@ -44,6 +44,11 @@ export const en: Dict = {
     alt: "{name} website",
     altInner: "{name}, inner page",
     items: {
+      trm: {
+        kind: "Freelance · full website for an industrial manufacturer",
+        text: "Complete website for Technique Résistances Maroc, a Casablanca maker of industrial heating elements since 2006, built to bring in quote requests. Visitors can configure a custom heating element online and see a technical drawing with its dimensions update as they go, then send it as a quote request by form or WhatsApp.",
+        facts: [{ value: "12", label: "product ranges, each with its own page" }, { value: "3", label: "ways to ask for a quote: form, WhatsApp, phone" }],
+      },
       gigalab: {
         kind: "Full website redesign",
         text: "Complete redesign of a diagnostic-test manufacturer’s website: two languages (FR/EN), responsive across three screen formats.",
@@ -58,6 +63,13 @@ export const en: Dict = {
   },
   experience: {
     title: "Experience",
+    freelance: {
+      company: "Freelance",
+      dates: "Nov 2026 – present",
+      role: "Freelance Web Developer",
+      lead: "Websites for businesses in Morocco, from first call to launch. First client: Technique Résistances Maroc, an industrial site with an online product configurator.",
+      seeCase: "See the case study",
+    },
     companyDates: "Apr 2025 – Nov 2026",
     role: "Web Developer",
     roleDates: "Nov 2025 – Nov 2026",
@@ -157,10 +169,6 @@ export const en: Dict = {
     shelfText: "Novels, philosophy and essays in Arabic, French and English: Camus, Maupassant, Balzac, Dostoevsky, Shakespeare, Naguib Mahfouz, Borges, Nietzsche, Amin Maalouf, Mohammed Abed al-Jabri, Abdelkrim Jouiti and more.",
     shelf1Alt: "Bookshelf with French and English classics by Camus, Maupassant, Balzac, Dostoevsky and Shakespeare",
     shelf2Alt: "Bookshelf with Arabic books by Naguib Mahfouz, Abdelkrim Jouiti, Mohammed Abed al-Jabri and translations of Nietzsche and Borges",
-    filmsTitle: "Four films I keep coming back to",
-    filmsText: "My all-time favourites. Everything else I watch goes in my diary on Letterboxd.",
-    filmsProfile: "My Letterboxd profile",
-    films: { nostalgia: "Nostalgia", apocalypse: "Apocalypse Now", theEnd: "The End", distant: "Distant" },
   },
   photography: {
     title: "Photography",
@@ -174,6 +182,43 @@ export const en: Dict = {
     prev: "Previous photo",
     next: "Next photo",
     fallbackAlt: "Photograph by Mohamed Bouamlat",
+  },
+  services: {
+    title: "Work with me",
+    intro: "Alongside my search for a permanent role, I build websites for businesses in Morocco: the same work I shipped at Xerus Group, now directly with you. A fixed price agreed in writing before I start.",
+    from: "from {price}",
+    fromMonthly: "from {price} / month",
+    includesLabel: "Includes",
+    ask: "Ask about this on WhatsApp",
+    whatsappMessage: "Hello Mohamed, I saw your website and I’m interested in: {offer}.",
+    whatsappGeneral: "Hello Mohamed, I saw your website and I’d like to talk about a website project.",
+    items: {
+      showcase: {
+        name: "Showcase website",
+        text: "For companies, practices and studios that need to look serious online and get contacted.",
+        includes: ["Up to 5 pages, in French and/or English", "Fast on phones, set up for Google", "Contact form and WhatsApp button", "Domain, hosting and SSL set up"],
+      },
+      store: {
+        name: "Online store",
+        text: "For brands ready to sell online, built on Shopify so you can run it yourself.",
+        includes: ["Theme designed around your brand", "Catalogue, payment and delivery set up", "Training to manage orders and products", "One month of support after launch"],
+      },
+      care: {
+        name: "Care & updates",
+        text: "For sites already online that need someone to look after them.",
+        includes: ["Updates, backups and security", "Domain, DNS and SSL kept running", "Small content changes each month", "Speed and uptime checks"],
+      },
+    },
+    stepsTitle: "How it works",
+    steps: [
+      { title: "Call", text: "A free 20-minute call to understand your business and what the site must do." },
+      { title: "Quote & mockup", text: "A written fixed-price quote, then a mockup of the homepage before any code." },
+      { title: "Launch", text: "I build, test and put the site online, then show you how to update it." },
+    ],
+    whatsapp: "Message me on WhatsApp",
+    email: "Email me your project",
+    emailSubject: "Website project",
+    note: "Final price depends on the number of pages and features. Replies within 24 hours.",
   },
   contact: {
     title: "Let’s build something together.",

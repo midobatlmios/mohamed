@@ -1,7 +1,7 @@
 import fs from "node:fs"
 import path from "node:path"
 import Image from "next/image"
-import { FileText, Mail, MapPin, Phone } from "lucide-react"
+import { FileText, Mail, MapPin, MessageCircle, Phone } from "lucide-react"
 import { ShippedIndex, type ShippedGroup } from "@/components/shipped-index"
 import { MotionRoot } from "@/components/motion-root"
 import { HoverPreview } from "@/components/hover-preview"
@@ -28,7 +28,18 @@ const contact = {
   phoneHref: "tel:+212763804674",
   linkedin: "https://www.linkedin.com/in/mohamed-bouamlat-1a8699248",
   github: "https://github.com/midobatlmios",
+  whatsapp: "212763804674", // wa.me number: country code, no + or spaces
 }
+
+/* Freelance offers: starting prices in MAD. Change them here; the copy is in content/*.ts (services) */
+const offers: { key: keyof Dict["services"]["items"]; price: number; monthly?: boolean }[] = [
+  { key: "showcase", price: 4000 },
+  { key: "store", price: 7000 },
+  { key: "care", price: 500, monthly: true },
+]
+
+const whatsappLink = (text: string) => `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(text)}`
+const mad = (locale: Locale, n: number) => `${new Intl.NumberFormat(locale === "fr" ? "fr-FR" : "en-US").format(n)} MAD`
 
 /* Language-neutral data: names, links, stacks, images. Every sentence around it comes from content/en.ts and content/fr.ts. */
 const skills: { key: keyof Dict["skills"]["labels"]; items?: string[]; strong?: boolean }[] = [
@@ -40,6 +51,7 @@ const skills: { key: keyof Dict["skills"]["labels"]; items?: string[]; strong?: 
 ]
 
 const cases: { slug: keyof Dict["cases"]["items"]; name: string; stack: string; link: { label: string; href: string } }[] = [
+  { slug: "trm", name: "Technique Résistances Maroc", stack: "Next.js, React, TypeScript, Vercel", link: { label: "techniqueresistances.com", href: "https://www.techniqueresistances.com/" } },
   { slug: "gigalab", name: "Gigalab", stack: "React / Next.js, Tailwind CSS", link: { label: "gigalab.ma/en", href: "https://gigalab.ma/en" } },
   { slug: "afg", name: "AFG Asset Management", stack: "React.js, Laravel, Strapi", link: { label: "afgassetmanagement.com", href: "https://www.afgassetmanagement.com/" } },
 ]
@@ -127,15 +139,6 @@ function Ext({ href, children, className }: { href: string; children: React.Reac
   return <a className={className} href={href} target="_blank" rel="noreferrer">{children}</a>
 }
 
-/* Favourite films, as on the Letterboxd profile; titles come from the dictionary */
-const letterboxd = "https://letterboxd.com/batlmios/"
-const films: { key: keyof Dict["interests"]["films"]; director: string; year: string; slug: string }[] = [
-  { key: "nostalgia", director: "Andrei Tarkovsky", year: "1983", slug: "nostalgia-1983" },
-  { key: "apocalypse", director: "Francis Ford Coppola", year: "1979", slug: "apocalypse-now" },
-  { key: "theEnd", director: "Hicham Lasri", year: "2011", slug: "the-end-2011-2" },
-  { key: "distant", director: "Nuri Bilge Ceylan", year: "2002", slug: "distant" },
-]
-
 /* Eight-point star (khatam), a motif from Moroccan zellige, used as the monogram */
 function Star({ size = 18 }: { size?: number }) {
   return <svg className="cv-star" width={size} height={size} viewBox="0 0 24 24" aria-hidden>
@@ -166,6 +169,7 @@ export function Portfolio({ locale }: { locale: Locale }) {
             <a href="#experience">{t.nav.experience}</a>
             <a href="#projects">{t.nav.projects}</a>
             {photos.length > 0 && <a href="#photography" className="cv-nav-photos">{t.nav.photography}</a>}
+            <a href="#services" className="cv-nav-services">{t.nav.services}</a>
             <a href="#contact" className="cv-nav-cta">{t.nav.contact}</a>
           </nav>
           <LangSwitch href={localePath(other)} hrefLang={other} label={t.switchTo.label} short={t.switchTo.short} />
@@ -252,12 +256,20 @@ export function Portfolio({ locale }: { locale: Locale }) {
             </div>
           </>
           return main
-            ? <HoverPreview as="article" className="cv-case hp-row" key={c.slug} img={{ src: main, w: 1917, h: 913, alt }}>{body}</HoverPreview>
-            : <article className="cv-case" key={c.slug}>{body}</article>
+            ? <HoverPreview as="article" className="cv-case hp-row" key={c.slug} id={`case-${c.slug}`} img={{ src: main, w: 1917, h: 913, alt }}>{body}</HoverPreview>
+            : <article className="cv-case" key={c.slug} id={`case-${c.slug}`}>{body}</article>
         })}
       </section>
 
       <Section id="experience" title={t.experience.title}>
+        <div className="cv-company">
+          <div><h3>{t.experience.freelance.company}</h3><p className="cv-company-place">Casablanca</p></div>
+          <span className="cv-date">{t.experience.freelance.dates}</span>
+        </div>
+        <div className="cv-role-block">
+          <div className="cv-role-head"><h4>{t.experience.freelance.role}</h4></div>
+          <p className="cv-lead">{t.experience.freelance.lead} <a className="cv-inline" href="#case-trm">{t.experience.freelance.seeCase}</a></p>
+        </div>
         <div className="cv-company">
           <div><h3>Xerus Group</h3><p className="cv-company-place">Casablanca</p></div>
           <span className="cv-date">{t.experience.companyDates}</span>
@@ -372,7 +384,7 @@ export function Portfolio({ locale }: { locale: Locale }) {
         <ul className="cv-likes">
           <li><span>{t.interests.kickboxing}</span><Star size={22} /></li>
           <li><a href="#shelf">{t.interests.reading}</a><Star size={22} /></li>
-          <li><a href="#films">{t.interests.film}</a><Star size={22} /></li>
+          <li><span>{t.interests.film}</span><Star size={22} /></li>
           <li>{photos.length > 0 ? <a href="#photography">{t.interests.photography}</a> : <span>{t.interests.photography}</span>}</li>
         </ul>
         <div className="cv-shelf" id="shelf">
@@ -385,21 +397,6 @@ export function Portfolio({ locale }: { locale: Locale }) {
             <figure><Image src="/shelf-2.jpg" alt={t.interests.shelf2Alt} width={1600} height={900} sizes="(max-width: 900px) 100vw, 440px" /></figure>
           </div>
         </div>
-        <div className="cv-films" id="films">
-          <div className="cv-shelf-text">
-            <h3>{t.interests.filmsTitle}</h3>
-            <p>{t.interests.filmsText}</p>
-          </div>
-          <ol className="cv-film-list">
-            {films.map((f) => <li key={f.key}>
-              <a href={`https://letterboxd.com/film/${f.slug}/`} target="_blank" rel="noreferrer">
-                <span className="cv-film-title">{t.interests.films[f.key]}</span>
-                <span className="cv-film-meta">{f.director}, {f.year}</span>
-              </a>
-            </li>)}
-          </ol>
-          <Ext className="cv-link cv-films-profile" href={letterboxd}>{t.interests.filmsProfile}</Ext>
-        </div>
       </Section>
 
       {photos.length > 0 && <section className="cv-photos" id="photography" aria-labelledby="photography-title">
@@ -410,6 +407,38 @@ export function Portfolio({ locale }: { locale: Locale }) {
           </div>
         } />
       </section>}
+
+      <Section id="services" title={t.services.title}>
+        <p className="cv-svc-intro">{t.services.intro}</p>
+        <ol className="cv-svc-list">
+          {offers.map((o) => {
+            const s = t.services.items[o.key]
+            const price = fill(o.monthly ? t.services.fromMonthly : t.services.from, { price: mad(locale, o.price) })
+            return <li className="cv-svc" key={o.key}>
+              <div className="cv-svc-head">
+                <h3 className="cv-svc-name">{s.name}</h3>
+                <p className="cv-svc-price">{price}</p>
+              </div>
+              <div className="cv-svc-body">
+                <p>{s.text}</p>
+                <ul aria-label={t.services.includesLabel}>{s.includes.map((i) => <li key={i}>{i}</li>)}</ul>
+                <Ext className="cv-link" href={whatsappLink(fill(t.services.whatsappMessage, { offer: s.name }))}>{t.services.ask}</Ext>
+              </div>
+            </li>
+          })}
+        </ol>
+        <div className="cv-sub" role="group" aria-labelledby="steps-title">
+          <h3 className="cv-sub-title" id="steps-title">{t.services.stepsTitle}</h3>
+          <ol className="cv-steps">
+            {t.services.steps.map((s) => <li key={s.title}><h4>{s.title}</h4><p>{s.text}</p></li>)}
+          </ol>
+        </div>
+        <div className="cv-actions">
+          <Ext className="cv-btn cv-btn-primary" href={whatsappLink(t.services.whatsappGeneral)}><MessageCircle size={17} aria-hidden /> {t.services.whatsapp}</Ext>
+          <a className="cv-btn" href={`mailto:${contact.email}?subject=${encodeURIComponent(t.services.emailSubject)}`}><Mail size={17} aria-hidden /> {t.services.email}</a>
+        </div>
+        <p className="cv-svc-note">{t.services.note}</p>
+      </Section>
 
       <section className="cv-wrap cv-contact" id="contact" aria-labelledby="contact-title">
         <ShaderField frag={zelligeFrag()} />
