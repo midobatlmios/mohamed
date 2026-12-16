@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import { Geist, Hedvig_Letters_Serif } from 'next/font/google'
 import { getDictionary } from '@/content/dictionary'
 import { isLocale, localePath, locales } from '@/lib/i18n'
+import { siteUrl } from '@/lib/site'
 import '../globals.css'
 
 const geist = Geist({ subsets: ['latin'], variable: '--font-geist', display: 'swap' })
@@ -21,6 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!isLocale(lang)) return {}
   const t = getDictionary(lang).meta
   return {
+    metadataBase: new URL(siteUrl),
     title: t.title,
     description: t.description,
     generator: 'Next.js',
@@ -32,6 +34,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: t.title,
       description: t.ogDescription,
       type: 'website',
+      url: localePath(lang),
+      siteName: 'Mohamed Bouamlat',
       locale: t.ogLocale,
       alternateLocale: locales.filter((l) => l !== lang).map((l) => getDictionary(l).meta.ogLocale),
     },
