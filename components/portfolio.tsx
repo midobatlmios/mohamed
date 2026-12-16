@@ -50,10 +50,11 @@ const skills: { key: keyof Dict["skills"]["labels"]; items?: string[]; strong?: 
   { key: "languages" }, // items are per language
 ]
 
-const cases: { slug: keyof Dict["cases"]["items"]; name: string; stack: string; link: { label: string; href: string } }[] = [
-  { slug: "trm", name: "Technique Résistances Maroc", stack: "Next.js, React, TypeScript, Vercel", link: { label: "techniqueresistances.com", href: "https://www.techniqueresistances.com/" } },
-  { slug: "gigalab", name: "Gigalab", stack: "React / Next.js, Tailwind CSS", link: { label: "gigalab.ma/en", href: "https://gigalab.ma/en" } },
-  { slug: "afg", name: "AFG Asset Management", stack: "React.js, Laravel, Strapi", link: { label: "afgassetmanagement.com", href: "https://www.afgassetmanagement.com/" } },
+/* by: done as a Xerus Group employee, or for my own freelance client. Xerus work comes first, right after the Xerus "Shipped" list */
+const cases: { slug: keyof Dict["cases"]["items"]; by: keyof Dict["cases"]["by"]; name: string; stack: string; link: { label: string; href: string } }[] = [
+  { slug: "gigalab", by: "xerus", name: "Gigalab", stack: "React / Next.js, Tailwind CSS", link: { label: "gigalab.ma/en", href: "https://gigalab.ma/en" } },
+  { slug: "afg", by: "xerus", name: "AFG Asset Management", stack: "React.js, Laravel, Strapi", link: { label: "afgassetmanagement.com", href: "https://www.afgassetmanagement.com/" } },
+  { slug: "trm", by: "freelance", name: "Technique Résistances Maroc", stack: "Next.js, React, TypeScript, Vercel", link: { label: "techniqueresistances.com", href: "https://www.techniqueresistances.com/" } },
 ]
 
 const getSiteGroups = (t: Dict["shipped"]): ShippedGroup[] => [
@@ -224,7 +225,7 @@ export function Portfolio({ locale }: { locale: Locale }) {
       <section className="cv-wrap cv-work" id="work" aria-labelledby="work-title">
         <div className="cv-work-head">
           <h2 id="work-title" className="cv-display cv-work-title">{t.work.title}</h2>
-          <p>{t.work.intro}</p>
+          <p><span className="cv-by cv-by-xerus">{t.cases.by.xerus}</span>{t.work.intro}</p>
         </div>
         <ShippedIndex groups={getSiteGroups(t.shipped)} labels={{ homepageOf: t.shipped.homepageOf, openLive: t.shipped.openLive }} dissolveFrag={dissolveFrag()} />
       </section>
@@ -242,6 +243,7 @@ export function Portfolio({ locale }: { locale: Locale }) {
             </div>}
             <div className="cv-case-info">
               <div className="cv-case-title">
+                <p className={`cv-by cv-by-${c.by}`}>{t.cases.by[c.by]}</p>
                 <h3>{c.name}</h3>
                 <p>{tc.kind}</p>
                 <Ext className="cv-link" href={c.link.href}>{c.link.label}</Ext>

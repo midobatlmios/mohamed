@@ -41,11 +41,12 @@ export const en: Dict = {
   },
   cases: {
     label: "Case studies",
+    by: { xerus: "At Xerus Group", freelance: "Freelance · my own client" },
     alt: "{name} website",
     altInner: "{name}, inner page",
     items: {
       trm: {
-        kind: "Freelance · full website for an industrial manufacturer",
+        kind: "Full website for an industrial manufacturer",
         text: "Complete website for Technique Résistances Maroc, a Casablanca maker of industrial heating elements since 2006, built to bring in quote requests. Visitors can configure a custom heating element online and see a technical drawing with its dimensions update as they go, then send it as a quote request by form or WhatsApp.",
         facts: [{ value: "12", label: "product ranges, each with its own page" }, { value: "3", label: "ways to ask for a quote: form, WhatsApp, phone" }],
       },

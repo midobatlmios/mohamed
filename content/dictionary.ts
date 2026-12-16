@@ -30,6 +30,8 @@ export type Dict = {
   }
   cases: {
     label: string
+    /** Who the work was done for: as an employee of Xerus Group, or as my own freelance client */
+    by: { xerus: string; freelance: string }
     /** {name} */ alt: string
     /** {name} */ altInner: string
     items: Record<"trm" | "gigalab" | "afg", { kind: string; text: string; facts: { value: string; label: string }[] }>

@@ -53,11 +53,12 @@ export const fr: Dict = typeset<Dict>({
   },
   cases: {
     label: "Études de cas",
+    by: { xerus: "Chez Xerus Group", freelance: "Freelance · mon propre client" },
     alt: "Site de {name}",
     altInner: "{name}, page intérieure",
     items: {
       trm: {
-        kind: "Freelance · site complet pour un fabricant industriel",
+        kind: "Site complet pour un fabricant industriel",
         text: "Site complet pour Technique Résistances Maroc, fabricant casablancais de résistances chauffantes industrielles depuis 2006, conçu pour générer des demandes de devis. Les visiteurs configurent une résistance sur mesure en ligne, voient son plan technique coté se mettre à jour en direct, puis l’envoient en demande de devis par formulaire ou WhatsApp.",
         facts: [{ value: "12", label: "gammes de produits, chacune avec sa page" }, { value: "3", label: "façons de demander un devis : formulaire, WhatsApp, téléphone" }],
       },
