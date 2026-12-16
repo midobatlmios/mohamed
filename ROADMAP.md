@@ -75,8 +75,8 @@ Everything so far was tested only with the dev server.
 - **Privacy.** Never publish ID numbers.
   - The **Xerus Group work certificate** (attestation de travail) stays **off the site**: it prints the co-manager's CIN. Send it privately on request.
   - The **OFPPT diploma** is published only as the covered copy `public/documents/diplome-technicien-specialise-ofppt.webp`, with date of birth, CNI, matricule, serial number and barcode hidden. Never publish the original photo.
-- **Employer facts match the official documents:** **Xerus Group**, Web Developer **Nov 2025 – Nov 2026** (ended); overall **Apr 2025 – Nov 2026**, including the internship. The Oumnitrade screenshot's description says "Xerus Media" because that is what the screen shows.
-- **Language:** the site is English for now (see 2.3).
+- **Employer facts match the official documents:** **Xerus Group**, Web Developer **Nov 2025 – Nov 2026** (ended); overall **Apr 2025 – Nov 2026**, including the internship. The Omnitrade screenshot's description says "Xerus Media" because that is what the screen shows.
+- **Language:** English at `/`, French at `/fr` (2.3 done). All copy lives in `content/en.ts` and `content/fr.ts`; `components/portfolio.tsx` holds only names, links, stacks and images. Add a sentence in both files or the build fails. French photo descriptions: `public/photos/alt.fr.json`.
 - **Photography:** no Archive. The strip shows photos `01`–`12` (file-name order). The full-screen viewer browses all photos in `public/photos/`. Rename the numbers to change the selection. Descriptions come from file names (`07-street-lamp-at-night.jpg` → "Street lamp at night").
 - **Screenshots** of sites and projects are hover previews on desktop (`HoverPreview`, `ShippedIndex`) and inline images on touch screens. Don't put them back inline on desktop.
 

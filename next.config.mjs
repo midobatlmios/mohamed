@@ -3,6 +3,13 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
+  // English is the default language: served at / (from app/[lang] with lang=en), never at /en
+  async redirects() {
+    return [{ source: '/en', destination: '/', permanent: true }]
+  },
+  async rewrites() {
+    return [{ source: '/', destination: '/en' }]
+  },
   async headers() {
     const securityHeaders = [
       { key: 'X-Content-Type-Options', value: 'nosniff' },

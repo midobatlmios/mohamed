@@ -34,18 +34,22 @@ function size(file: string): { width: number; height: number } | null {
   return null
 }
 
+function readMap(file: string): Record<string, string> {
+  const p = path.join(DIR, file)
+  if (!fs.existsSync(p)) return {}
+  try { return JSON.parse(fs.readFileSync(p, "utf8")) } catch { return {} }
+}
+
 /**
  * Every image in public/photos, sorted by file name (prefix with 01-, 02- … to set the order).
  * Optional captions: public/photos/captions.json → { "01-medina.jpg": "Old medina, Casablanca" }.
  * Note: JPEG EXIF rotation is not applied; export portrait shots already rotated.
  */
-export function getPhotos(): Photo[] {
+export function getPhotos({ locale = "en", fallbackAlt = "Photograph by Mohamed Bouamlat" }: { locale?: string; fallbackAlt?: string } = {}): Photo[] {
   if (!fs.existsSync(DIR)) return []
-  let captions: Record<string, string> = {}
-  const capFile = path.join(DIR, "captions.json")
-  if (fs.existsSync(capFile)) {
-    try { captions = JSON.parse(fs.readFileSync(capFile, "utf8")) } catch { captions = {} }
-  }
+  const captions = readMap("captions.json")
+  // Other languages: public/photos/alt.<locale>.json overrides the file-name description
+  const translated = locale === "en" ? {} : readMap(`alt.${locale}.json`)
   return fs.readdirSync(DIR)
     .filter((f) => EXT.test(f))
     .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
@@ -53,7 +57,7 @@ export function getPhotos(): Photo[] {
       const dim = size(path.join(DIR, f))
       // "07-street-lamp-at-night.jpg" → "Street lamp at night"
       const words = f.replace(/\.[^.]+$/, "").replace(/^\d+[-_ ]*/, "").replace(/[-_]+/g, " ").trim()
-      const alt = captions[f] ?? (words ? words[0].toUpperCase() + words.slice(1) : "Photograph by Mohamed Bouamlat")
+      const alt = translated[f] ?? captions[f] ?? (words ? words[0].toUpperCase() + words.slice(1) : fallbackAlt)
       return dim ? [{ src: `/photos/${encodeURIComponent(f)}`, ...dim, caption: captions[f], alt }] : []
     })
 }

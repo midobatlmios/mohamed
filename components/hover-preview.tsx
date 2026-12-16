@@ -14,7 +14,7 @@ type Img = { src: string; w: number; h: number; alt: string }
  * the cursor, the same way the client-site index previews work. Touch screens rely on
  * the inline screenshot the row renders itself.
  */
-export function HoverPreview({ img, children, className, as: Tag = "div" }: { img: Img; children: React.ReactNode; className?: string; as?: "div" | "li" | "article" }) {
+export function HoverPreview({ img, children, className, id, as: Tag = "div" }: { img: Img; children: React.ReactNode; className?: string; id?: string; as?: "div" | "li" | "article" }) {
   const preview = useRef<HTMLDivElement>(null)
   const row = useRef<HTMLElement>(null)
   const [on, setOn] = useState(false)
@@ -46,7 +46,7 @@ export function HoverPreview({ img, children, className, as: Tag = "div" }: { im
     return () => { window.removeEventListener("pointermove", onMove); window.removeEventListener("scroll", onScroll) }
   })
 
-  return <Tag ref={row as never} className={on ? `${className ?? ""} hp-active` : className}
+  return <Tag ref={row as never} id={id} className={on ? `${className ?? ""} hp-active` : className}
     onPointerEnter={(e) => { if (!fine.current) return; gsap.set(preview.current, { x: e.clientX + 24, y: place(e.clientY) }); setOn(true) }}
     onPointerLeave={() => setOn(false)}>
     {children}

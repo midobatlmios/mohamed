@@ -6,6 +6,8 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import gsap from "gsap"
 import { useGSAP } from "@gsap/react"
 import type { Photo } from "@/lib/photos"
+import type { GalleryLabels } from "@/content/dictionary"
+import { fill } from "@/lib/i18n"
 
 gsap.registerPlugin(useGSAP)
 
@@ -17,7 +19,7 @@ const pad = (n: number) => String(n).padStart(2, "0")
  * sideways with inner parallax by MotionRoot on wide screens). Any photo zooms from where it
  * sits into a full-screen viewer that walks every photo in the folder, not only the strip.
  */
-export function PhotoGallery({ photos, head }: { photos: Photo[]; head?: React.ReactNode }) {
+export function PhotoGallery({ photos, head, labels: t }: { photos: Photo[]; head?: React.ReactNode; labels: GalleryLabels }) {
   const root = useRef<HTMLDivElement>(null)
   const dialog = useRef<HTMLDialogElement>(null)
   const cursor = useRef<HTMLDivElement>(null)
@@ -92,7 +94,7 @@ export function PhotoGallery({ photos, head }: { photos: Photo[]; head?: React.R
     return () => window.removeEventListener("pointermove", onMove)
   }, { scope: root })
 
-  const label = (p: Photo, i: number) => `Open photo ${i + 1} of ${photos.length}: ${p.alt}`
+  const label = (p: Photo, i: number) => fill(t.open, { n: i + 1, total: photos.length, alt: p.alt })
   const current = index === null ? null : photos[index]
 
   return <div ref={root} className="ph-root">
@@ -114,23 +116,23 @@ export function PhotoGallery({ photos, head }: { photos: Photo[]; head?: React.R
       <div className="cv-wrap ph-progress" aria-hidden>
         <span className="ph-count"><b>01</b> / {pad(selected.length)}</span>
         <span className="ph-bar"><i /></span>
-        <span className="ph-hint">Scroll</span>
+        <span className="ph-hint">{t.scroll}</span>
       </div>
     </div>
 
-    <div ref={cursor} className="ph-cursor" aria-hidden><span>View</span></div>
+    <div ref={cursor} className="ph-cursor" aria-hidden><span>{t.view}</span></div>
 
-    <dialog ref={dialog} className="ph-dialog" aria-label="Photo viewer" onClick={(e) => { if (e.target === dialog.current) close() }}>
+    <dialog ref={dialog} className="ph-dialog" aria-label={t.viewer} onClick={(e) => { if (e.target === dialog.current) close() }}>
       {current && <figure>
         {/* The original file, so the zoom lands on a sharp image */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img key={current.src} src={current.src} alt={current.alt} width={current.width} height={current.height} />
         <figcaption><span>{pad(index! + 1)} / {pad(photos.length)}</span>{current.caption}</figcaption>
       </figure>}
-      <button type="button" className="ph-btn ph-close" onClick={close} aria-label="Close viewer"><X size={20} /></button>
+      <button type="button" className="ph-btn ph-close" onClick={close} aria-label={t.close}><X size={20} /></button>
       {photos.length > 1 && <>
-        <button type="button" className="ph-btn ph-prev" onClick={() => step(-1)} aria-label="Previous photo"><ArrowLeft size={20} /></button>
-        <button type="button" className="ph-btn ph-next" onClick={() => step(1)} aria-label="Next photo"><ArrowRight size={20} /></button>
+        <button type="button" className="ph-btn ph-prev" onClick={() => step(-1)} aria-label={t.prev}><ArrowLeft size={20} /></button>
+        <button type="button" className="ph-btn ph-next" onClick={() => step(1)} aria-label={t.next}><ArrowRight size={20} /></button>
       </>}
     </dialog>
   </div>
